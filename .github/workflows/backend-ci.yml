@@ -42,7 +42,9 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16
+        # Docker Hub rejects anonymous pulls from GitHub runners with 429.
+        # This is Google's mirror of the official Postgres image.
+        image: mirror.gcr.io/library/postgres:16
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: test
