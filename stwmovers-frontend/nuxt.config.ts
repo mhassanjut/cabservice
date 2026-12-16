@@ -189,14 +189,13 @@ export default defineNuxtConfig({
     },
   },
 
-  // Nuxt 4 hybrid: top-level prerender + node-server (not static `nitro-prerender` only).
-  // See https://nuxt.com/docs/getting-started/prerendering
-  prerender: {
-    routes: [...prerenderRoutes],
-  },
-
+  // Hybrid: prerender the public routes, keep the Node server preset for everything else.
+  // https://nuxt.com/docs/getting-started/prerendering
   nitro: {
     preset: 'node-server',
+    prerender: {
+      routes: [...prerenderRoutes],
+    },
   },
 
   hooks: {
