@@ -289,7 +289,7 @@
   justify-content: center;
   width: 20px;
   height: 20px;
-  color: var(--home-gold);
+  color: var(--brand-gold-on-light);
   transition: transform 0.25s ease;
 }
 

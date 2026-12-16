@@ -215,7 +215,7 @@
   height: 24px;
   font-size: 1.25rem;
   line-height: 1;
-  color: var(--home-gold);
+  color: var(--brand-gold-on-light);
 }
 
 .contact-page .contact-channel__label {
@@ -387,7 +387,7 @@
   height: 48px;
   border-radius: 12px;
   background: rgba(216, 178, 76, 0.12);
-  color: var(--home-gold);
+  color: var(--brand-gold-on-light);
   font-size: 1.25rem;
 }
 
@@ -519,7 +519,7 @@
   justify-content: center;
   width: 20px;
   height: 20px;
-  color: var(--home-gold);
+  color: var(--brand-gold-on-light);
   transition: transform 0.25s ease;
 }
 

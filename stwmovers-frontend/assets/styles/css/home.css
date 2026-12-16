@@ -672,7 +672,7 @@
 }
 
 .home-proof__stat strong {
-  color: var(--home-gold);
+  color: var(--brand-gold-on-light);
   font-family: var(--home-font-display);
   font-size: clamp(1.25rem, 2vw, 1.75rem);
   font-weight: 600;
@@ -870,16 +870,16 @@
   height: 2.5rem;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(245, 221, 160, 0.38);
+  border: 1px solid rgba(107, 80, 16, 0.35);
   border-radius: 50%;
-  color: var(--home-gold);
-  background: rgba(var(--theme-surface-rgb), 0.08);
+  color: var(--brand-gold-on-light);
+  background: var(--brand-bg-alt);
 }
 
 .home-confidence__label {
   position: relative;
   z-index: 1;
-  color: var(--home-gold);
+  color: var(--brand-gold-on-light);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.09em;
@@ -1035,9 +1035,9 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(216, 178, 76, 0.38);
+  border: 1px solid rgba(107, 80, 16, 0.35);
   border-radius: 8px;
-  color: var(--home-gold);
+  color: var(--brand-gold-on-light);
 }
 
 .home-intent__title {
@@ -1056,7 +1056,7 @@
 
 .home-intent__link {
   margin-top: 0.25rem;
-  color: var(--home-gold);
+  color: var(--brand-gold-on-light);
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 0.78rem;
   font-weight: 850;
@@ -1546,9 +1546,10 @@ html[data-site-theme] .home-hero__intent a:focus-visible {
 }
 
 .home-hero .booking-form--bar .booking-form__bar-icon {
-  width: 2.15rem;
-  color: #ffe38f;
-  font-size: 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--brand-text);
+  font-size: 1.05rem;
 }
 
 .home-hero .booking-form--bar .booking-form__bar-label {
@@ -1825,9 +1826,11 @@ html[data-site-theme] .home-hero__intent a:focus-visible {
   }
 
   .home-hero .booking-form--bar .booking-form__bar-icon {
-    width: 3rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    flex-basis: 1.35rem;
     color: rgba(var(--theme-ink-rgb), 1);
-    font-size: 1.65rem;
+    font-size: 1.15rem;
   }
 
   .home-hero .booking-form--bar .booking-form__bar-label {
@@ -2686,9 +2689,13 @@ html[data-site-theme] .home-hero__intent a:focus-visible {
   justify-content: center;
   border: 1px solid var(--home-border-soft);
   border-radius: 50%;
-  background: rgba(var(--theme-surface-rgb), 0.08);
+  background: var(--brand-bg-alt);
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.home-fleet__nav-btn:hover:not(:disabled) {
+  border-color: var(--brand-gold-on-light);
 }
 
 .home-fleet__nav-btn:disabled {
@@ -2708,7 +2715,7 @@ html[data-site-theme] .home-hero__intent a:focus-visible {
 
 .home-fleet__nav-btn--prev .home-icon,
 .home-fleet__nav-btn--next .home-icon {
-  filter: brightness(0) invert(1);
+  filter: brightness(0);
 }
 
 .home-fleet__nav-icon--next {
@@ -2918,14 +2925,14 @@ html[data-site-theme] .home-hero__intent a:focus-visible {
   display: block;
   height: 0.337rem;
   border-radius: 1.75rem;
-  background: rgba(var(--theme-shade-rgb), 0.3);
+  background: rgba(var(--theme-ink-rgb), 0.22);
   width: 2.375rem;
   transition: width 0.25s ease, background-color 0.25s ease;
 }
 
 .home-fleet__pagination-bar.is-active {
   width: 4.65rem;
-  background: rgba(var(--theme-shade-rgb), 0.75);
+  background: var(--brand-gold-on-light);
 }
 
 @media (min-width: 900px) and (max-width: 1099px) {
@@ -3325,7 +3332,7 @@ html[data-site-theme] .home-hero__intent a:focus-visible {
   font-family: 'Inter', system-ui, sans-serif;
   font-size: clamp(2rem, 3.5vw, 3.25rem);
   font-weight: 200;
-  color: var(--home-gold);
+  color: var(--brand-gold-on-light);
   line-height: 1;
 }
 

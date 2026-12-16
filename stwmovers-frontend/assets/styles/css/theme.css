@@ -33,6 +33,12 @@
   --brand-gold: #d8b24c;
   --brand-gold-bright: #e4c76b;
   --brand-gold-text: #6b5010;
+  --brand-gold-on-light: #6b5010;
+  --brand-gold-on-dark: #e4c76b;
+  --brand-shadow: 0 10px 24px rgba(20, 16, 8, 0.05);
+  --brand-hairline: rgba(216, 178, 76, 0.38);
+  --brand-font-display: "Instrument Serif", "Instrument Serif Fallback", "Times New Roman", serif;
+  --brand-font-body: "Inter", "Inter Fallback", system-ui, sans-serif;
   --brand-border: #e5e5e5;
   --brand-border-soft: #cdcdcd;
   --brand-highlight: #ffebc5;
@@ -101,6 +107,8 @@ html[data-site-theme] .site-root:not(.site-root--booking) {
   --home-border: var(--brand-border);
   --home-border-soft: var(--brand-border-soft);
   --home-white: var(--brand-bg-alt);
+  --home-font-display: var(--brand-font-display);
+  --font-serif: var(--brand-font-display);
   --growth-ink: var(--brand-text);
   --growth-cream: var(--brand-bg-alt);
   --home-corporate-overlay: linear-gradient(90deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
@@ -179,8 +187,43 @@ html[data-site-theme] .site-root--home :is(.home-intent__card, .home-confidence_
 html[data-site-theme] .home-section--white {
   background: var(--color-bg-secondary);
 }
-html[data-site-theme] .home-hero::after {
-  content: none;
+html[data-site-theme] .site-root:not(.site-root--booking) :is(
+  .services-hero,
+  .about-hero,
+  .contact-hero,
+  .faq-hero,
+  .blogs-hero,
+  .tours-hero,
+  .growth-hero,
+  .growth-hub-hero,
+  .ads-hero,
+  .legal-hero
+) {
+  position: relative;
+  padding-bottom: clamp(5rem, 9vw, 7.5rem);
+}
+
+html[data-site-theme] .site-root:not(.site-root--booking) :is(
+  .services-hero,
+  .about-hero,
+  .contact-hero,
+  .faq-hero,
+  .blogs-hero,
+  .tours-hero,
+  .growth-hero,
+  .growth-hub-hero,
+  .ads-hero,
+  .legal-hero
+)::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4.5rem;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(250, 250, 248, 0), var(--brand-bg) 90%);
 }
 html[data-site-theme] .home-confidence {
   background: var(--color-bg-secondary);
@@ -218,8 +261,9 @@ html[data-site-theme] .home-hero .booking-form__bar-label {
   color: var(--brand-muted);
 }
 html[data-site-theme] .home-hero .booking-form__bar-icon {
-  width: 1.75rem;
-  flex-shrink: 0;
+  flex: 0 0 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
   text-align: center;
 }
 html[data-site-theme] .home-hero .booking-form__bar-submit {
@@ -299,8 +343,7 @@ html[data-site-theme] .site-root:not(.site-root--booking) :is(
   .faq-cta,
   .tp-cta,
   .tdm-hero,
-  .home-corporate,
-  .growth-list-card--priority
+  .home-corporate
 ) {
   --theme-ink-rgb: var(--brand-on-media-rgb);
   --theme-muted-rgb: 255, 255, 255;
@@ -424,4 +467,69 @@ html[data-site-theme] .site-root:not(.site-root--booking) :is(
   ) {
     padding-block: var(--section-y-sm);
   }
+}
+
+html[data-site-theme] .site-root:not(.site-root--booking) :is(h1, h2, h3, h4) {
+  font-family: var(--brand-font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+html[data-site-theme] .site-root:not(.site-root--booking) :is(.refined-footer, .home-footer, .app-nav) :is(h1, h2, h3, h4) {
+  font-family: var(--brand-font-body);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+html[data-site-theme] .site-root:not(.site-root--booking) .layout-main :is(p, li) {
+  line-height: 1.65;
+}
+
+html[data-site-theme] .site-root:not(.site-root--booking) :is(
+  .home-eyebrow,
+  .home-hero__eyebrow,
+  .growth-kicker,
+  .growth-eyebrow,
+  .services-eyebrow,
+  .about-eyebrow,
+  .contact-eyebrow,
+  .legal-eyebrow,
+  .faq-eyebrow,
+  .blogs-eyebrow,
+  .tours-hero__eyebrow,
+  .growth-list-card > span
+) {
+  color: var(--brand-gold-on-light);
+  font-family: var(--brand-font-body);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+html[data-site-theme] .site-root:not(.site-root--booking) :is(
+  .home-hero,
+  .services-hero,
+  .about-hero,
+  .contact-hero,
+  .faq-hero,
+  .blogs-hero,
+  .tours-hero,
+  .growth-hero,
+  .growth-hub-hero,
+  .ads-hero,
+  .legal-hero
+) :is(
+  .home-hero__eyebrow,
+  .home-eyebrow,
+  .growth-eyebrow,
+  .services-eyebrow,
+  .about-eyebrow,
+  .contact-eyebrow,
+  .legal-eyebrow,
+  .faq-eyebrow,
+  .blogs-eyebrow,
+  .tours-hero__eyebrow
+) {
+  color: var(--brand-gold-on-dark);
 }

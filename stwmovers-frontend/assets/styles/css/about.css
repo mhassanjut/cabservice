@@ -314,7 +314,7 @@
   height: 20px;
   font-size: 1.25rem;
   line-height: 1;
-  color: var(--home-gold);
+  color: var(--brand-gold-on-light);
 }
 
 .about-page .about-feature__title {

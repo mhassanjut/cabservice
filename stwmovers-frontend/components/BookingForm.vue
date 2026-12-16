@@ -583,12 +583,28 @@ const onSubmit = async () => {
 
 .booking-form--bar .booking-form__bar-icon {
   display: inline-flex;
-  flex: 0 0 auto;
-  width: 1.15rem;
+  flex: 0 0 1.25rem;
   align-items: center;
   justify-content: center;
-  color: rgba(var(--theme-ink-rgb), 0.72);
-  font-size: 1rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: rgba(var(--theme-ink-rgb), 0.86);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.booking-form--bar .booking-form__bar-icon i {
+  display: block;
+  width: 1.15em;
+  line-height: 1;
+  text-align: center;
+}
+
+/* These glyphs sit high in the Font Awesome em box. Nudge them onto the shared center line. */
+.booking-form--bar .fa-location-dot,
+.booking-form--bar .fa-flag-checkered,
+.booking-form--bar .fa-user {
+  transform: translateY(1px);
 }
 
 .booking-form--bar .booking-form__bar-copy {
@@ -642,9 +658,10 @@ const onSubmit = async () => {
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 16px;
   font-weight: 500;
-  line-height: normal;
+  line-height: 1.25;
   color: rgba(var(--theme-ink-rgb), 1);
-  min-height: 44px;
+  height: 1.25em;
+  min-height: 0;
 }
 
 .booking-form--bar .booking-form__bar-input::placeholder {
@@ -669,7 +686,8 @@ const onSubmit = async () => {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 1.25em;
+  height: 1.25em;
 }
 
 .booking-form--bar .booking-form__bar-value {
@@ -733,11 +751,17 @@ const onSubmit = async () => {
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  gap: 0.65rem;
+  gap: 0.55rem;
   transition:
     transform 0.2s ease,
     filter 0.2s ease,
     box-shadow 0.2s ease;
+}
+
+.booking-form--bar .booking-form__bar-submit i {
+  display: block;
+  line-height: 1;
+  font-size: 0.85em;
 }
 
 .booking-form--bar .booking-form__bar-submit:not(:disabled):hover {

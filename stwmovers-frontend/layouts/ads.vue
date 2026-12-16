@@ -4,6 +4,16 @@ import logoUrl from '~/assets/icons/Logo.svg?url'
 import { siteConfig } from '~/config/site'
 
 useLocalBusinessSchema()
+
+useHead({
+  link: [{
+    rel: 'preload',
+    href: '/fonts/instrument-serif-latin-400.woff2',
+    as: 'font',
+    type: 'font/woff2',
+    crossorigin: '',
+  }],
+})
 const { open: openSignIn } = useCustomerSignIn()
 </script>
 

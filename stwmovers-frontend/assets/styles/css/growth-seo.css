@@ -18,7 +18,7 @@
 .growth-eyebrow,
 .growth-kicker {
   margin: 0;
-  color: var(--home-gold);
+  color: var(--brand-gold-on-light);
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
@@ -697,7 +697,8 @@
 
 .growth-priority-grid {
   display: grid;
-  gap: 1rem;
+  align-items: stretch;
+  gap: 1.25rem;
 }
 
 .growth-hub-clusters {
@@ -716,12 +717,16 @@
 
 .growth-card,
 .growth-list-card {
-  display: grid;
-  gap: 0.8rem;
-  padding: clamp(1.1rem, 3vw, 1.5rem);
-  border: 1px solid rgba(var(--theme-ink-rgb), 0.12);
-  border-radius: 8px;
-  background: rgba(var(--theme-surface-rgb), 1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: clamp(1.25rem, 2vw, 1.5rem);
+  border: 1px solid var(--brand-hairline);
+  border-radius: 12px;
+  background: var(--brand-bg-alt);
+  box-shadow: var(--brand-shadow);
+  transition: border-color 160ms ease, transform 160ms ease;
 }
 
 .growth-card h3 {
@@ -807,8 +812,8 @@
 }
 
 .growth-related__links a:hover {
-  border-color: var(--home-gold);
-  color: var(--home-gold);
+  border-color: var(--brand-gold);
+  color: var(--brand-gold-on-light);
 }
 
 .growth-hub-hero {
@@ -820,7 +825,7 @@
 }
 
 .growth-list-card {
-  color: inherit;
+  color: var(--brand-text);
   text-decoration: none;
 }
 
@@ -828,12 +833,11 @@
   position: relative;
   overflow: hidden;
   min-height: 13rem;
-  border-color: rgba(176, 122, 50, 0.34);
-  background:
-    linear-gradient(135deg, rgba(var(--theme-shade-rgb), 0.96), rgba(var(--theme-shade-rgb), 0.9)),
-    radial-gradient(circle at top right, rgba(223, 185, 80, 0.24), transparent 18rem);
-  color: rgba(var(--theme-ink-rgb), 1);
-  box-shadow: 0 22px 60px rgba(var(--theme-shadow-rgb), 0.16);
+  border-color: var(--brand-hairline);
+  background: linear-gradient(180deg, #ffffff, #fffaf2);
+  color: var(--brand-text);
+  box-shadow: var(--brand-shadow);
+  padding-bottom: 2.25rem;
 }
 
 .growth-list-card--priority::after {
@@ -847,34 +851,52 @@
 }
 
 .growth-list-card span {
-  color: var(--home-gold);
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  display: block;
+  min-height: 2.6em;
+  color: var(--brand-gold-on-light);
+  font-family: var(--brand-font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
   text-transform: uppercase;
 }
 
 .growth-list-card h2 {
   margin: 0;
-  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.25;
+}
+
+.growth-priority-grid .growth-list-card h2 {
+  min-height: 3.75em;
 }
 
 .growth-list-card p {
   margin: 0;
+  flex: 1 1 auto;
 }
 
 .growth-list-card--priority h2 {
-  color: rgba(var(--theme-ink-rgb), 1);
-  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  color: var(--brand-text);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
 }
 
 .growth-list-card--priority p {
-  color: rgba(var(--theme-ink-rgb), 0.76);
+  color: var(--brand-muted);
 }
 
-.growth-list-card:hover {
-  border-color: var(--home-gold);
+.growth-list-card:hover,
+.growth-list-card:focus-visible {
+  border-color: var(--brand-gold);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .growth-list-card:hover,
+  .growth-list-card:focus-visible {
+    transform: none;
+  }
 }
 
 .growth-mobile-cta {
