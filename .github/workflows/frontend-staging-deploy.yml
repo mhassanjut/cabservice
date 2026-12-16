@@ -85,9 +85,19 @@ jobs:
           fi
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-          echo "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          rsync -avz --delete -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
-            stwmovers-frontend/.output/ "$VPS_USER@$VPS_HOST:${VPS_FRONTEND_PATH:-/opt/stwmovers-staging/frontend}/.output/"
-          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no "$VPS_USER@$VPS_HOST" \
-            "systemctl restart stwmovers-staging-frontend"
+          ssh_cmd="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=20"
+          dest="$VPS_USER@$VPS_HOST:${VPS_FRONTEND_PATH:-/opt/stwmovers-staging/frontend}/.output/"
+          attempt=1
+          until rsync -avz --delete -e "$ssh_cmd" stwmovers-frontend/.output/ "$dest"; do
+            code=$?
+            if [ "$attempt" -ge 3 ] || [ "$code" -ne 255 ]; then
+              echo "rsync to the staging VPS failed with exit $code."
+              exit "$code"
+            fi
+            echo "SSH to the staging VPS dropped (exit 255). Retry $attempt of 2."
+            attempt=$((attempt + 1))
+            sleep 5
+          done
+          $ssh_cmd "$VPS_USER@$VPS_HOST" "systemctl restart stwmovers-staging-frontend"

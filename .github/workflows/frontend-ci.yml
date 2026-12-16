@@ -89,6 +89,10 @@ jobs:
         with:
           name: frontend-output
           path: stwmovers-frontend/.output
+          # .output is a hidden directory. upload-artifact skips those unless this is set,
+          # and the default if-no-files-found is warn, so the step succeeds with no artifact.
+          include-hidden-files: true
+          if-no-files-found: error
           retention-days: 7
 
   staging-build:
@@ -125,4 +129,6 @@ jobs:
         with:
           name: frontend-staging-output
           path: stwmovers-frontend/.output
+          include-hidden-files: true
+          if-no-files-found: error
           retention-days: 7
