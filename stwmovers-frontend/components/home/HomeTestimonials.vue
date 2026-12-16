@@ -10,17 +10,15 @@
         </blockquote>
         <div class="home-testimonials__visual">
           <div class="home-testimonials__photo-stack">
-            <NuxtImg
+            <img
               class="home-testimonials__photo"
               src="/img/home/testimonial-photo.jpg"
               alt="STW Movers private transfer service"
-              loading="lazy"
-              decoding="async"
-              placeholder
               width="187"
               height="162"
-              sizes="xs:187px sm:187px md:187px lg:187px xl:187px xxl:187px"
-            />
+              loading="lazy"
+              decoding="async"
+            >
           </div>
           <div class="home-testimonials__author-meta">
             <div class="home-testimonials__author-info">

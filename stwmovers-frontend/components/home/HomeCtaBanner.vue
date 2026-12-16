@@ -7,16 +7,14 @@ import { homeAnchors } from '~/constants/routes'
     <div class="container">
       <div class="home-cta__inner">
       <div class="home-cta__media" aria-hidden="true">
-        <NuxtImg
+        <img
           src="/img/home/cta-banner.jpg"
           alt=""
-          loading="lazy"
-          decoding="async"
-          placeholder
           width="1440"
           height="854"
-          sizes="xs:100vw sm:100vw md:100vw lg:100vw xl:100vw xxl:100vw"
-        />
+          loading="lazy"
+          decoding="async"
+        >
         <div class="home-cta__overlay" />
       </div>
       <div class="home-cta__content">

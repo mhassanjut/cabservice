@@ -45,17 +45,15 @@ function cardStyle(card: HomeJourneyCard, group: { width: number; height: number
             class="home-journey-card"
             :style="cardStyle(card, homeJourneyGroupTop)"
           >
-            <NuxtImg
+            <img
               class="home-journey-card__photo"
               :src="card.image"
               :alt="`${card.title} — Barcelona destination`"
-              loading="lazy"
-              decoding="async"
-              placeholder
               width="209"
               height="300"
-              sizes="xs:45vw sm:220px md:220px lg:220px xl:220px xxl:220px"
-            />
+              loading="lazy"
+              decoding="async"
+            >
             <div class="home-journey-card__overlay">
               <span class="home-journey-card__btn">
                 <span class="home-icon-wrap home-journey-card__btn-icon">
@@ -80,17 +78,15 @@ function cardStyle(card: HomeJourneyCard, group: { width: number; height: number
             class="home-journey-card"
             :style="cardStyle(card, homeJourneyGroupBottom)"
           >
-            <NuxtImg
+            <img
               class="home-journey-card__photo"
               :src="card.image"
               :alt="`${card.title} — Barcelona destination`"
-              loading="lazy"
-              decoding="async"
-              placeholder
               width="209"
               height="300"
-              sizes="xs:45vw sm:220px md:220px lg:220px xl:220px xxl:220px"
-            />
+              loading="lazy"
+              decoding="async"
+            >
             <div class="home-journey-card__overlay">
               <span class="home-journey-card__btn">
                 <span class="home-icon-wrap home-journey-card__btn-icon">

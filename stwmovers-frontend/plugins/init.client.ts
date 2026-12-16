@@ -1,15 +1,16 @@
 export default defineNuxtPlugin({
   name: 'stwmovers-init',
   dependsOn: ['pinia'],
-  async setup() {
+  setup() {
     const auth = useAuthStore()
     auth.hydrate()
 
+    // Do not block hydration on this call. A dead API (502/CORS) would leave the page waiting.
     if (auth.cookieAuthEnabled) {
-      await auth.bootstrapSession()
-    }
-
-    if (auth.isLoggedIn && auth.role === 'CUSTOMER') {
+      void auth.bootstrapSession().then((signedIn) => {
+        if (signedIn && auth.role === 'CUSTOMER') useCustomerSignIn().close()
+      })
+    } else if (auth.isLoggedIn && auth.role === 'CUSTOMER') {
       useCustomerSignIn().close()
     }
 

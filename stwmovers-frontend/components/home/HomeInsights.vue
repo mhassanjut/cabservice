@@ -26,7 +26,7 @@ const articles = computed(() => mergePublishedPosts(localBlogPosts, remotePosts.
       <div class="home-insights__grid">
         <article v-for="article in articles" :key="article.slug">
           <NuxtLink :to="'/blogs/' + article.slug" class="home-insights__article">
-            <NuxtImg :src="article.image" :alt="article.imageAlt" width="640" height="400" sizes="sm:100vw md:50vw lg:33vw" loading="lazy" />
+            <img :src="article.image" :alt="article.imageAlt" width="640" height="400" loading="lazy" decoding="async">
             <h3>{{ article.title }}</h3>
             <p>{{ article.excerpt }}</p>
             <span>Read article <i class="fa-solid fa-arrow-right" aria-hidden="true" /></span>

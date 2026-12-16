@@ -12,16 +12,6 @@ function cardJourneyLink(title: string) {
   const route = parseTransferRouteTitle(title)
   return route ? journeyWithRoute(route) : journeyWithRoute({})
 }
-
-// Match the grid: 2 columns on mobile, 4 columns from 768px up.
-// Map each card's column span to the width it actually renders at so the
-// generated srcset serves an appropriately sized image per breakpoint.
-function cardSizes(columnSpan: number): string {
-  // Note: @nuxt/image needs screen-prefixed sizes; a bare "100vw" breaks srcset generation.
-  if (columnSpan === 4) return 'xs:92vw sm:92vw md:92vw lg:1180px xl:1180px xxl:1180px'
-  if (columnSpan === 2) return 'xs:92vw sm:92vw md:46vw lg:590px xl:590px xxl:590px'
-  return 'xs:46vw sm:46vw md:23vw lg:295px xl:295px xxl:295px'
-}
 </script>
 
 <template>
@@ -48,16 +38,14 @@ function cardSizes(columnSpan: number): string {
             'home-location-card--tall': card.tall,
           }"
         >
-          <NuxtImg
+          <img
             :src="card.image"
             :alt="`${card.title} private transfer`"
-            loading="lazy"
-            decoding="async"
-            placeholder
             width="302"
             height="220"
-            :sizes="cardSizes(card.columnSpan)"
-          />
+            loading="lazy"
+            decoding="async"
+          >
           <div class="home-location-card__overlay" aria-hidden="true" />
           <h3 class="home-location-card__title">{{ card.title }}</h3>
           <span class="home-location-card__arrow" aria-hidden="true">

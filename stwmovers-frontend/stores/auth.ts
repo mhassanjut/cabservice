@@ -177,7 +177,7 @@ export const useAuthStore = defineStore('auth', {
       bootstrapPromise = (async () => {
         try {
           const { userService } = await import('~/services/api/user.service')
-          const profile = await userService.profile({ silent: true })
+          const profile = await userService.profile({ silent: true, timeout: 5000 })
           if (!profile) {
             this.clearProfile()
             this.authReady = true

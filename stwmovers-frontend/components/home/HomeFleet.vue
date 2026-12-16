@@ -214,17 +214,15 @@ onBeforeUnmount(() => {
           </div>
 
           <div class="home-fleet__card-media">
-            <NuxtImg
+            <img
               class="home-fleet__card-image"
               :src="vehicle.image"
               :alt="`${vehicle.name} — executive chauffeur vehicle Barcelona`"
-              loading="lazy"
-              decoding="async"
-              placeholder
               width="720"
               height="480"
-              sizes="xs:88vw sm:88vw md:44vw lg:540px xl:540px xxl:540px"
-            />
+              loading="lazy"
+              decoding="async"
+            >
           </div>
 
           <NuxtLink class="home-fleet__card-cta" :to="routes.journey">
