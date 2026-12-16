@@ -8,7 +8,7 @@
 
 .about-page {
   --about-gutter: clamp(1.25rem, 5vw, 5rem);
-  --about-section-y: clamp(2rem, 4vw, 4rem);
+  --about-section-y: var(--section-y);
   --about-radius: 20px;
   --about-max: 1440px;
 }

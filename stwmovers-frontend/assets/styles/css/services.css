@@ -8,7 +8,7 @@
 
 .services-page {
   --services-gutter: clamp(1.25rem, 5vw, 5rem);
-  --services-section-y: clamp(2rem, 4vw, 4rem);
+  --services-section-y: var(--section-y);
   --services-radius: 20px;
   --services-max: 1440px;
 }
@@ -95,7 +95,7 @@
 
 .services-page .services-btn--outline:hover {
   background: var(--home-text);
-  color: #171d21;
+  color: var(--brand-bg);
 }
 
 /* Outline button on dark backgrounds (hero / final CTA) */

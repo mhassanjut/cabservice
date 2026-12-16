@@ -1,4 +1,5 @@
-/* One shared palette, rendered before hydration on every route. */
+/* Canonical marketing palette from 4ff96db ("canonical change"), plus shared layout tokens.
+   Admin and the untouched :root dark shell keep their own colors. Booking opts out below. */
 :root {
   color-scheme: dark;
   --theme-ink-rgb: 243, 244, 244;
@@ -22,21 +23,90 @@
   --color-faint: #9da3a6;
   --color-gold: #d8b24c;
   --color-gold-bright: #e4c76b;
+
+  --brand-bg: #fafaf8;
+  --brand-bg-alt: #ffffff;
+  --brand-card: #efefef;
+  --brand-card-alt: #e9e9ec;
+  --brand-text: #1a1a1a;
+  --brand-muted: rgba(0, 0, 0, 0.6);
+  --brand-gold: #d8b24c;
+  --brand-gold-bright: #e4c76b;
+  --brand-gold-text: #6b5010;
+  --brand-border: #e5e5e5;
+  --brand-border-soft: #cdcdcd;
+  --brand-highlight: #ffebc5;
+  --brand-band: #14140f;
+  --brand-ink-rgb: 26, 26, 26;
+  --brand-muted-rgb: 102, 102, 102;
+  --brand-shade-rgb: 250, 250, 248;
+  --brand-surface-rgb: 255, 255, 255;
+  --brand-on-media-rgb: 255, 255, 255;
+  --brand-media-rgb: 9, 9, 9;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --section-y: clamp(3rem, 6vw, 6rem);
+  --section-y-sm: clamp(2rem, 5vw, 3rem);
+  --measure: 72ch;
+  --type-display: clamp(2.5rem, 5vw, 4.5rem);
+  --type-h2: clamp(1.75rem, 3.2vw, 3.25rem);
+  --type-h3: clamp(1.5rem, 2.4vw, 2.25rem);
+  --type-body: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --type-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --type-caption: 0.75rem;
+  --container-brand: 1440px;
 }
+
+html[data-site-theme]:has(.site-root:not(.site-root--booking)),
+html[data-site-theme]:has(.site-root:not(.site-root--booking)) body {
+  color-scheme: light;
+  background: var(--brand-bg);
+  background-image: none;
+  color: var(--brand-text);
+}
+
 html[data-site-theme] .home-page,
 html[data-site-theme] .site-root:not(.site-root--booking) {
-  --home-bg: var(--color-bg);
-  --home-text: var(--color-text);
-  --home-text-muted: var(--color-muted);
-  --home-gold: var(--color-gold);
-  --home-border: var(--color-border);
-  --home-border-soft: var(--color-border);
-  --home-white: var(--color-bg-secondary);
-  --growth-ink: var(--color-text);
-  --growth-cream: var(--color-bg-secondary);
-  --home-corporate-overlay: linear-gradient(90deg, rgba(var(--theme-shade-rgb), .94), rgba(var(--theme-shade-rgb), .15));
-  background-color: var(--color-bg);
-  color: var(--color-text);
+  --theme-ink-rgb: var(--brand-ink-rgb);
+  --theme-muted-rgb: var(--brand-muted-rgb);
+  --theme-shade-rgb: var(--brand-shade-rgb);
+  --theme-surface-rgb: var(--brand-surface-rgb);
+  --color-bg-primary: var(--brand-bg);
+  --color-bg-secondary: var(--brand-bg-alt);
+  --color-bg-card: var(--brand-card);
+  --color-bg-deep: var(--brand-bg);
+  --color-bg: var(--brand-bg);
+  --color-bg-elevated: var(--brand-bg-alt);
+  --color-surface: var(--brand-bg-alt);
+  --color-surface-hover: var(--brand-highlight);
+  --color-border: var(--brand-border);
+  --color-text: var(--brand-text);
+  --color-text-primary: var(--brand-text);
+  --color-muted: var(--brand-muted);
+  --color-text-secondary: var(--brand-muted);
+  --color-faint: rgba(0, 0, 0, 0.45);
+  --color-gold: var(--brand-gold);
+  --color-gold-bright: var(--brand-gold-bright);
+  --home-bg: var(--brand-bg);
+  --home-text: var(--brand-text);
+  --home-text-muted: var(--brand-muted);
+  --home-gold: var(--brand-gold);
+  --home-border: var(--brand-border);
+  --home-border-soft: var(--brand-border-soft);
+  --home-white: var(--brand-bg-alt);
+  --growth-ink: var(--brand-text);
+  --growth-cream: var(--brand-bg-alt);
+  --home-corporate-overlay: linear-gradient(90deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+  color-scheme: light;
+  background-color: var(--brand-bg);
+  color: var(--brand-text);
 }
 /* Checkout retains its original light surface and dark form text. */
 html[data-site-theme] .site-root--booking {
@@ -85,7 +155,8 @@ html[data-site-theme] .site-root--booking option {
   padding-block: 8px;
 }
 
-html[data-site-theme] .site-root--home {
+/* Account shell already uses the booking light surface. Keep its previous variable set. */
+html[data-site-theme] .site-root--customer-dashboard {
   --theme-shade-rgb: 23, 29, 33;
   --theme-surface-rgb: 39, 48, 54;
   --color-bg: #171d21;
@@ -96,9 +167,10 @@ html[data-site-theme] .site-root--home {
   --color-surface-hover: #303c43;
   --color-border: rgba(204, 221, 230, .16);
 }
-html[data-site-theme] .site-root--home :is(.home-intent__card, .home-proof__panel, .home-confidence__card) {
-  background: linear-gradient(145deg, rgba(211, 230, 239, .06), transparent 60%), var(--color-bg-card);
-  box-shadow: inset 0 1px 0 rgba(224, 238, 245, .08), 0 12px 32px rgba(0, 0, 0, .1);
+html[data-site-theme] .site-root--home:not(.site-root--booking) :is(.home-intent__card, .home-proof__panel, .home-confidence__card) {
+  background: var(--brand-bg-alt);
+  border: 1px solid var(--brand-border);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.06);
 }
 html[data-site-theme] .site-root--home :is(.home-intent__card, .home-confidence__card):is(:hover, :focus-visible) {
   background-color: var(--color-surface-hover);
@@ -131,14 +203,19 @@ html[data-site-theme] .home-page > * + * {
   border-top: 1px solid var(--color-border);
 }
 html[data-site-theme] .home-hero .booking-form--bar {
-  background: #20282d;
-  border-color: rgba(216, 178, 76, .55);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+  --theme-ink-rgb: var(--brand-ink-rgb);
+  --theme-muted-rgb: var(--brand-muted-rgb);
+  --theme-shade-rgb: var(--brand-surface-rgb);
+  --theme-surface-rgb: var(--brand-surface-rgb);
+  background: var(--brand-bg-alt);
+  border-color: var(--brand-border-soft);
+  color: var(--brand-text);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 html[data-site-theme] .home-hero .booking-form__bar-label {
-  color: #bec6cc;
+  color: var(--brand-muted);
 }
 html[data-site-theme] .home-hero .booking-form__bar-icon {
   width: 1.75rem;
@@ -157,11 +234,11 @@ html[data-site-theme] .site-root--home .home-proof__panel {
   box-shadow: none;
 }
 html[data-site-theme] .home-page > :is(.home-section, .home-proof, .home-confidence) {
-  padding-block: 52px;
+  padding-block: var(--section-y);
 }
 @media (max-width: 767px) {
   html[data-site-theme] .home-page > :is(.home-section, .home-proof, .home-confidence) {
-    padding-block: 34px;
+    padding-block: var(--section-y-sm);
   }
 }
 html[data-site-theme] .app-nav.is-scrolled {
@@ -200,4 +277,151 @@ html[data-site-theme] :is(button, a, input, select, textarea):focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .home-page [data-reveal-pending] { opacity: 1; }
+}
+
+/* Photography, the dark nav, and the black footer stay white-on-dark, as they were at 4ff96db. */
+html[data-site-theme] .site-root:not(.site-root--booking) :is(
+  .home-hero,
+  .services-hero,
+  .about-hero,
+  .contact-hero,
+  .faq-hero,
+  .blogs-hero,
+  .tours-hero,
+  .growth-hero,
+  .growth-hub-hero,
+  .ads-hero,
+  .legal-hero,
+  .services-cta,
+  .about-cta,
+  .about-promise__card,
+  .contact-promise__card,
+  .faq-cta,
+  .tp-cta,
+  .tdm-hero,
+  .home-corporate,
+  .growth-list-card--priority
+) {
+  --theme-ink-rgb: var(--brand-on-media-rgb);
+  --theme-muted-rgb: 255, 255, 255;
+  --theme-shade-rgb: var(--brand-media-rgb);
+  --theme-surface-rgb: 20, 20, 20;
+  color: #fff;
+}
+
+html[data-site-theme] .site-root--home:not(.site-root--booking) .app-nav,
+html[data-site-theme] .site-root:not(.site-root--booking) :is(.home-footer, .refined-footer) {
+  --theme-ink-rgb: var(--brand-on-media-rgb);
+  --theme-muted-rgb: 229, 229, 229;
+  --theme-shade-rgb: 20, 20, 15;
+  --theme-surface-rgb: 255, 255, 255;
+}
+
+html[data-site-theme] .site-root:not(.site-root--booking) :is(.home-footer, .refined-footer) {
+  background: var(--brand-band);
+  color: #fff;
+}
+
+html[data-site-theme] .site-root:not(.site-root--booking) :is(.home-location-card, .home-journey-card, .home-cta__inner) {
+  --theme-shade-rgb: var(--brand-media-rgb);
+}
+
+html[data-site-theme] .site-root:not(.site-root--booking) :is(
+  .services-page .services-section,
+  .about-page .about-section,
+  .contact-page .contact-section,
+  .faq-page .faq-section,
+  .blogs-page .blogs-section,
+  .growth-page .growth-section
+) {
+  padding-block: var(--section-y);
+}
+
+html[data-site-theme] .site-root:not(.site-root--booking) :is(.home-lead, .services-hero__body, .about-hero__body, .contact-hero__body, .growth-hero__summary) {
+  max-width: var(--measure);
+  line-height: 1.65;
+}
+
+html[data-site-theme] .site-root:not(.site-root--booking) :is(p, li) > a:not([class]) {
+  color: var(--brand-gold-text);
+  text-underline-offset: 0.18em;
+}
+
+html[data-site-theme] .site-root:not(.site-root--booking) :is(p, li) > a:not([class]):hover {
+  color: var(--brand-text);
+}
+
+html[data-site-theme] .site-root:not(.site-root--booking) :is(
+  .app-nav,
+  .home-footer,
+  .refined-footer,
+  .home-hero,
+  .services-hero,
+  .about-hero,
+  .contact-hero,
+  .faq-hero,
+  .blogs-hero,
+  .tours-hero,
+  .growth-hero,
+  .ads-hero,
+  .legal-hero,
+  .services-cta,
+  .about-cta,
+  .faq-cta,
+  .tp-cta
+) :is(p, li) > a:not([class]),
+html[data-site-theme] .site-root:not(.site-root--booking) :is(
+  .app-nav,
+  .home-footer,
+  .refined-footer,
+  .home-hero,
+  .services-hero,
+  .about-hero,
+  .contact-hero,
+  .faq-hero,
+  .blogs-hero,
+  .tours-hero,
+  .growth-hero,
+  .ads-hero,
+  .legal-hero,
+  .services-cta,
+  .about-cta,
+  .faq-cta,
+  .tp-cta
+) :is(p, li) > a:not([class]):hover {
+  color: inherit;
+}
+
+html[data-site-theme] .site-root:not(.site-root--booking) :is(
+  .home-fleet__card-image,
+  .home-location-card img,
+  .home-journey-card__photo,
+  .home-cta__media img,
+  .home-corporate__media img,
+  .services-hero__media img,
+  .about-hero__media img,
+  .contact-hero__media img,
+  .faq-hero__media img,
+  .blogs-hero__media img,
+  .tours-hero__media img,
+  .growth-hero__media img,
+  .ads-hero__media img
+) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 767px) {
+  html[data-site-theme] .site-root:not(.site-root--booking) :is(
+    .services-page .services-section,
+    .about-page .about-section,
+    .contact-page .contact-section,
+    .faq-page .faq-section,
+    .blogs-page .blogs-section,
+    .growth-page .growth-section
+  ) {
+    padding-block: var(--section-y-sm);
+  }
 }

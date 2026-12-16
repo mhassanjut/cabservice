@@ -1,12 +1,12 @@
 /* Homepage design system — scoped under .home-page */
 .home-page {
-  --home-bg: #050506;
-  --home-text: rgba(255, 255, 255, 0.94);
-  --home-text-muted: rgba(255, 255, 255, 0.68);
-  --home-gold: #d8b24c;
-  --home-border: rgba(255, 255, 255, 0.12);
-  --home-border-soft: rgba(255, 255, 255, 0.16);
-  --home-white: #10100e;
+  --home-bg: var(--brand-bg);
+  --home-text: var(--brand-text);
+  --home-text-muted: var(--brand-muted);
+  --home-gold: var(--brand-gold);
+  --home-border: var(--brand-border);
+  --home-border-soft: var(--brand-border-soft);
+  --home-white: var(--brand-bg-alt);
   --home-shadow-card: 0 8px 24px -8px rgba(0, 0, 0, 0.05);
   --home-shadow-bar: 0 20px 20px rgba(0, 0, 0, 0.1);
   --home-radius-sm: 8px;
@@ -15,7 +15,7 @@
   --home-radius-xl: 28px;
   --home-radius-pill: 100px;
   --home-font-display: 'Instrument Sans', 'Instrument Sans Fallback', 'Inter', 'Inter Fallback', system-ui, sans-serif;
-  --home-section-y: clamp(2rem, 4vw, 4rem);
+  --home-section-y: var(--section-y);
   --home-gutter: var(--gutter);
   /* Shared marketing hero metrics — keep /, about, services, journey, tours in sync */
   --marketing-hero-height: clamp(30rem, 54vw, 48.75rem);
@@ -519,28 +519,29 @@
 .home-page .home-display {
   font-family: var(--home-font-display);
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.25;
   letter-spacing: -0.02em;
 }
 
 .home-page .home-display--xl {
-  font-size: clamp(2.25rem, 4vw, 4rem);
-  line-height: 1.05;
-}
-
-.home-page .home-display--lg {
-  font-size: clamp(1.75rem, 3.2vw, 3.25rem);
+  font-size: var(--type-display);
   line-height: 1.2;
 }
 
+.home-page .home-display--lg {
+  font-size: var(--type-h2);
+  line-height: 1.25;
+}
+
 .home-page .home-display--md {
-  font-size: clamp(1.5rem, 2.5vw, 2.75rem);
-  line-height: 1.1;
+  font-size: var(--type-h3);
+  line-height: 1.25;
 }
 
 .home-page .home-lead {
-  font-size: clamp(1rem, 1.35vw, 1.25rem);
-  line-height: 1.6;
+  max-width: var(--measure);
+  font-size: var(--type-lead);
+  line-height: 1.65;
   color: var(--home-text-muted);
 }
 
@@ -2608,7 +2609,7 @@ html[data-site-theme] .home-hero__intent a:focus-visible {
 /* Fleet — Figma node 82:205 */
 .home-fleet {
   --home-fleet-font: 'Inter', system-ui, sans-serif;
-  --home-fleet-card-bg: #0c0c0d;
+  --home-fleet-card-bg: var(--brand-card);
   --home-fleet-card-radius: 21.573px;
   --home-fleet-tab-radius: 5.393px;
   padding-bottom: clamp(3.5rem, 7vw, 7rem);
@@ -2772,7 +2773,7 @@ html[data-site-theme] .home-hero__intent a:focus-visible {
   overflow: hidden;
   background: var(--home-fleet-card-bg);
   border: 1px solid var(--home-border-soft);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
   isolation: isolate;
 }
 
@@ -3865,11 +3866,19 @@ html[data-site-theme] .home-hero__intent a:focus-visible {
   .home-fleet__card-media {
     box-sizing: border-box;
     padding: 4.25rem 0 3.5rem;
-    background: #121719;
+    background: var(--brand-card);
   }
 
   .home-fleet__card-image {
     object-fit: contain;
     object-position: center;
   }
+}
+
+.home-page > .home-section:nth-child(odd) {
+  background-color: var(--brand-bg);
+}
+
+.home-page > .home-section:nth-child(even) {
+  background-color: var(--brand-bg-alt);
 }

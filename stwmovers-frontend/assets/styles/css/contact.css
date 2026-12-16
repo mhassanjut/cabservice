@@ -8,7 +8,7 @@
 
 .contact-page {
   --contact-gutter: clamp(1.25rem, 5vw, 5rem);
-  --contact-section-y: clamp(2rem, 4vw, 4rem);
+  --contact-section-y: var(--section-y);
   --contact-radius: 20px;
   --contact-max: 1440px;
 }

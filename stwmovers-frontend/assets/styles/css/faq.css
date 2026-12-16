@@ -5,7 +5,7 @@
 
 .faq-page {
   --faq-gutter: clamp(1.25rem, 5vw, 5rem);
-  --faq-section-y: clamp(2rem, 4vw, 4rem);
+  --faq-section-y: var(--section-y);
   --faq-radius: 20px;
   --faq-max: 1440px;
 }
