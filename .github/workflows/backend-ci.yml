@@ -21,6 +21,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Reject duplicate Flyway versions
+        run: |
+          dir=src/main/resources/db/migration
+          versions=$(find "$dir" -maxdepth 1 -type f -name 'V*.sql' -printf '%f\n' | sed -E 's/^V([0-9]+)__.*/\1/')
+          dupes=$(printf '%s\n' "$versions" | sort | uniq -d)
+          if [ -n "$dupes" ]; then
+            echo "Duplicate Flyway version numbers:"
+            printf '%s\n' "$dupes"
+            echo "Files:"
+            find "$dir" -maxdepth 1 -type f -name 'V*.sql' -printf '%f\n' | sort
+            exit 1
+          fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -36,9 +48,11 @@ jobs:
         with:
           name: backend-jar
           path: stwmovers-backend/target/stwmovers-backend-*.jar
+          if-no-files-found: error
           retention-days: 7
 
   verify-migrations:
+    needs: test-build
     runs-on: ubuntu-latest
     services:
       postgres:

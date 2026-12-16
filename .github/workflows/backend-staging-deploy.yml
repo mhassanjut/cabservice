@@ -7,6 +7,10 @@ on:
     branches: [staging]
   workflow_dispatch:
 
+permissions:
+  actions: read
+  contents: read
+
 jobs:
   deploy:
     if: >
@@ -19,14 +23,29 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Download CI build artifact
+        id: download
+        if: github.event_name == 'workflow_run'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: backend-jar
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+          path: stwmovers-backend/target
+
       - uses: actions/setup-java@v4
+        if: github.event_name == 'workflow_dispatch' || steps.download.outcome != 'success'
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
       - name: Build JAR
+        if: github.event_name == 'workflow_dispatch' || steps.download.outcome != 'success'
         working-directory: stwmovers-backend
         run: mvn -B -DskipTests package
+
       - name: Deploy to Staging VPS
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
@@ -38,11 +57,24 @@ jobs:
             echo "Set VPS_HOST, VPS_USER, VPS_SSH_KEY, VPS_BACKEND_PATH in GitHub staging environment."
             exit 1
           fi
+          JAR=$(ls stwmovers-backend/target/stwmovers-backend-*.jar | head -1)
+          test -f "$JAR"
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-          echo "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          JAR=$(ls stwmovers-backend/target/stwmovers-backend-*.jar | head -1)
-          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no "$JAR" "$VPS_USER@$VPS_HOST:${VPS_BACKEND_PATH:-/opt/stwmovers-staging/backend}/app.jar"
-          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no "$VPS_USER@$VPS_HOST" \
-            "systemctl restart stwmovers-staging-backend"
+          ssh_opts="-i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=20"
+          dest="$VPS_USER@$VPS_HOST:${VPS_BACKEND_PATH:-/opt/stwmovers-staging/backend}/app.jar"
+          attempt=1
+          until scp $ssh_opts "$JAR" "$dest"; do
+            code=$?
+            if [ "$attempt" -ge 3 ] || [ "$code" -ne 255 ]; then
+              echo "scp to the staging VPS failed with exit $code."
+              exit "$code"
+            fi
+            echo "SSH to the staging VPS dropped (exit 255). Retry $attempt of 2."
+            attempt=$((attempt + 1))
+            sleep 5
+          done
+          ssh $ssh_opts "$VPS_USER@$VPS_HOST" \
+            "systemctl set-property stwmovers-staging-backend TimeoutStopUSec=10min || true; systemctl restart stwmovers-staging-backend"
