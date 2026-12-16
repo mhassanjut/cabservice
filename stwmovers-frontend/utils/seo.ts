@@ -30,6 +30,19 @@ export function pageTitle(title?: string) {
   return title ? `${title}` : seoDefaults.defaultTitle
 }
 
+/** Final document title. Skips a second brand suffix when the title already names STW Movers. */
+export function documentTitle(title?: string | null) {
+  const value = title?.trim()
+  if (!value) return undefined
+  if (value.toLowerCase().includes(seoDefaults.brandName.toLowerCase())) return value
+  return `${value} | ${seoDefaults.brandName}`
+}
+
+/** GA4 measurement IDs are `G-` plus letters or digits. Google's IDs are uppercase; some properties use lowercase. */
+export function isGaMeasurementId(value: string) {
+  return /^G-[A-Za-z0-9]+$/.test(value.trim())
+}
+
 export function pageDescription(description?: string) {
   return description || seoDefaults.defaultDescription
 }

@@ -2,6 +2,8 @@
 import { authService } from '~/services/api/auth.service'
 import { routes } from '~/constants/routes'
 
+usePageSeo({ title: 'Driver login', path: '/driver/login' })
+
 const auth = useAuthStore()
 const email = ref('')
 const password = ref('')

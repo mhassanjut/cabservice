@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { routes } from '~/constants/routes'
+import { documentTitle } from '~/utils/seo'
 
 const auth = useAuthStore()
 const { items, groups, isActive, current } = useAdminNav()
@@ -19,6 +20,11 @@ const logout = async () => {
 const closeDrawer = () => {
   drawerOpen.value = false
 }
+
+useHead(() => ({
+  title: documentTitle(current.value.label || 'Admin'),
+  titleTemplate: '%s',
+}))
 </script>
 
 <template>

@@ -94,10 +94,7 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'en', 'data-site-theme': 'dark' },
       script: [{ key: 'site-theme-init', tagPosition: 'head', innerHTML: "document.documentElement.dataset.siteTheme='dark';try{localStorage.removeItem('stw-theme-mode')}catch(e){}" }],
-      // Unhead accepts a function; generated app config types may only list `string`.
-      // @ts-expect-error — runtime titleTemplate callback is valid for Nuxt / Unhead
-      titleTemplate: (titleChunk?: string) =>
-        titleChunk ? `${titleChunk} | ${seoDefaults.brandName}` : seoDefaults.defaultTitle,
+      titleTemplate: `%s | ${seoDefaults.brandName}`,
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },

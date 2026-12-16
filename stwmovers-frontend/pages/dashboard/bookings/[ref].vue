@@ -9,8 +9,10 @@ definePageMeta({
   ssr: false,
 })
 
-const auth = useAuthStore()
 const route = useRoute()
+usePageSeo({ title: 'Booking', path: `/dashboard/bookings/${String(route.params.ref || '')}` })
+
+const auth = useAuthStore()
 const refId = computed(() => route.params.ref as string)
 const booking = ref<BookingDto | null>(null)
 const paymentStatus = ref<string | null>(null)

@@ -1662,7 +1662,8 @@ html[data-site-theme] .home-hero__intent a:focus-visible {
     object-position: center top;
   }
 
-  .home-hero__slide img.home-hero__image--mobile {
+  .home-hero__slide img.home-hero__image--mobile,
+  .home-hero__slide picture img.home-hero__image--desktop {
     height: 100%;
     object-fit: cover;
     object-position: 58% top;

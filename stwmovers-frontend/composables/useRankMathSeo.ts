@@ -1,4 +1,5 @@
 import type { ParsedSeo } from '~/types/blog'
+import { documentTitle } from '~/utils/seo'
 
 type RankMathMetaEntry =
   | { name: string; content: string }
@@ -84,7 +85,7 @@ function twitterCardValue(value: unknown): TwitterCard {
 export function useRankMathSeo(seo: MaybeRefOrGetter<ParsedSeo | null | undefined>) {
   const seoRef = computed(() => toValue(seo))
 
-  const title = computed(() => seoRef.value?.title)
+  const title = computed(() => documentTitle(seoRef.value?.title))
   const description = computed(() => seoScalar(seoRef.value?.meta?.description))
   const robots = computed(() => seoScalar(seoRef.value?.meta?.robots))
   const canonical = computed(() => seoRef.value?.canonical)

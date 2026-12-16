@@ -1,4 +1,4 @@
-import { absoluteUrl, pageDescription, pageTitle, robotsForPath } from '~/utils/seo'
+import { absoluteUrl, documentTitle, pageDescription, pageTitle, robotsForPath } from '~/utils/seo'
 import { seoDefaults } from '~/config/seo'
 import { canonicalPathFor } from '~/config/seoPagePolicy'
 
@@ -16,24 +16,26 @@ export function usePageSeo(input: PageSeoInput) {
   const canonical = input.path ? absoluteUrl(canonicalPathFor(input.path), siteUrl) : siteUrl
   const ogImage = absoluteUrl(input.ogImagePath || seoDefaults.defaultOgImagePath, siteUrl)
   const robots = input.robots || robotsForPath(input.path)
+  const title = documentTitle(pageTitle(input.title)) || seoDefaults.defaultTitle
 
   // SEO-critical: centralized meta composition for consistent scaling across future pages/sections.
   useSeoMeta({
-    title: pageTitle(input.title),
+    title,
     description: pageDescription(input.description),
-    ogTitle: pageTitle(input.title),
+    ogTitle: title,
     ogDescription: pageDescription(input.description),
     ogType: 'website',
     ogUrl: canonical,
     ogImage,
     twitterCard: 'summary_large_image',
-    twitterTitle: pageTitle(input.title),
+    twitterTitle: title,
     twitterDescription: pageDescription(input.description),
     twitterImage: ogImage,
     robots,
   })
 
   useHead({
+    titleTemplate: '%s',
     link: [{ rel: 'canonical', href: canonical }],
   })
 }

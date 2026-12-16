@@ -4,6 +4,8 @@ import type { BookingDto } from '~/types/api'
 
 definePageMeta({ middleware: 'driver' })
 
+usePageSeo({ title: 'Assigned rides', path: '/driver' })
+
 const rides = ref<BookingDto[]>([])
 
 onMounted(async () => {

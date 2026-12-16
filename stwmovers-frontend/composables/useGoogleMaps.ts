@@ -31,6 +31,7 @@ type GoogleAutocomplete = {
 
 type GoogleMapsNamespace = {
   maps: {
+    importLibrary?: (name: string) => Promise<unknown>
     places: {
       Autocomplete: new (
         input: HTMLInputElement,
@@ -55,24 +56,46 @@ function getGoogleMaps(): GoogleMapsNamespace {
 
 /** Shared so the Maps script is only ever appended once per page load. */
 let scriptLoad: Promise<void> | null = null
+const authFailureListeners = new Set<() => void>()
 
 function placesAvailable() {
   const g = (window as Window & { google?: { maps?: { places?: unknown } } }).google
   return Boolean(g?.maps?.places)
 }
 
+const MAPS_UNAVAILABLE = 'Google Maps could not be loaded. Check the API key and your connection.'
+
+/**
+ * Direct script load with `loading=async`, then `importLibrary('places')`.
+ * Google's loader can invoke the callback before the Places library exists;
+ * constructing `Autocomplete` at that point throws. `importLibrary` is the
+ * supported way to wait for it:
+ * https://developers.google.com/maps/documentation/javascript/load-maps-js-api
+ * Same failure is reported when the script is injected dynamically:
+ * https://stackoverflow.com/questions/79687362/googles-direct-dynamic-script-loading-no-longer-works-for-googles-new-auto-comp
+ */
 function loadMapsScript(key: string): Promise<void> {
   if (scriptLoad) return scriptLoad
   scriptLoad = new Promise<void>((resolve, reject) => {
     const w = window as unknown as Record<string, unknown>
+    w.gm_authFailure = () => {
+      for (const listener of authFailureListeners) listener()
+      reject(new Error(MAPS_UNAVAILABLE))
+    }
     w[READY_CALLBACK] = () => {
       Reflect.deleteProperty(w, READY_CALLBACK)
-      resolve()
+      const maps = getGoogleMaps().maps
+      const imported = maps.importLibrary?.('places')
+      if (!imported) {
+        reject(new Error(MAPS_UNAVAILABLE))
+        return
+      }
+      imported.then(() => resolve()).catch((err: unknown) => reject(err))
     }
     const s = document.createElement('script')
     s.src =
       'https://maps.googleapis.com/maps/api/js' +
-      `?key=${encodeURIComponent(key)}&libraries=places&loading=async&callback=${READY_CALLBACK}`
+      `?key=${encodeURIComponent(key)}&libraries=places&loading=async&callback=${READY_CALLBACK}&v=weekly`
     s.async = true
     s.onerror = () => reject(new Error('Google Maps failed to load'))
     document.head.appendChild(s)
@@ -111,6 +134,11 @@ export function useGoogleMaps() {
   const config = useRuntimeConfig()
   const ready = ref(false)
   const error = ref<string | null>(null)
+  let authListener: (() => void) | null = null
+
+  onScopeDispose(() => {
+    if (authListener) authFailureListeners.delete(authListener)
+  })
 
   const load = async () => {
     const key = config.public.googleMapsApiKey as string
@@ -119,16 +147,27 @@ export function useGoogleMaps() {
       return
     }
     if (import.meta.server) return
-    if (placesAvailable()) {
+    if (placesAvailable() && typeof getGoogleMaps().maps.places.Autocomplete === 'function') {
       ready.value = true
       return
     }
+    if (!authListener) {
+      authListener = () => {
+        ready.value = false
+        error.value = MAPS_UNAVAILABLE
+      }
+      authFailureListeners.add(authListener)
+    }
     try {
       await loadMapsScript(key)
+      if (!placesAvailable() || typeof getGoogleMaps().maps.places.Autocomplete !== 'function') {
+        error.value = MAPS_UNAVAILABLE
+        return
+      }
       error.value = null
       ready.value = true
     } catch {
-      error.value = 'Google Maps could not be loaded. Check the API key and your connection.'
+      error.value = MAPS_UNAVAILABLE
     }
   }
 

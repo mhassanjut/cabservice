@@ -38,7 +38,7 @@ const issuedAt = formatReceiptShortDate(new Date().toISOString())
     <div class="booking-receipt-doc__hero">
       <div class="booking-receipt-doc__hero-copy">
         <p class="booking-receipt-doc__eyebrow">Booking receipt</p>
-        <h1 class="booking-receipt-doc__title">Payment confirmation</h1>
+        <p class="booking-receipt-doc__title">Payment confirmation</p>
         <p class="booking-receipt-doc__subtitle">
           Thank you for choosing STW Movers. This receipt confirms your booking and payment.
         </p>

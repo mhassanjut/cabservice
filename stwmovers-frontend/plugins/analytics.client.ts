@@ -1,3 +1,4 @@
+import { isGaMeasurementId } from '~/utils/seo'
 import { getCampaignAttribution, getMeasurementConsent } from '~/utils/measurementConsent'
 
 declare global {
@@ -5,6 +6,7 @@ declare global {
     dataLayer?: unknown[]
     gtag?: (...args: unknown[]) => void
     clarity?: ((...args: unknown[]) => void) & { q?: unknown[] }
+    __stwGaBooted?: boolean
   }
 }
 
@@ -21,6 +23,32 @@ function injectAsyncScript(src: string) {
   firstScript?.parentNode?.insertBefore(script, firstScript)
 }
 
+function ensureGtag() {
+  window.dataLayer = window.dataLayer || []
+  window.gtag =
+    window.gtag ||
+    function gtagQueue(...args: unknown[]) {
+      window.dataLayer!.push(args)
+    }
+}
+
+function consentState(consent: 'granted' | 'denied') {
+  return {
+    analytics_storage: consent,
+    ad_storage: consent,
+    ad_user_data: consent,
+    ad_personalization: consent,
+  }
+}
+
+function pageViewFields(fullPath: string) {
+  return {
+    page_title: document.title,
+    page_location: `${window.location.origin}${fullPath}`,
+    page_path: fullPath,
+  }
+}
+
 function loadMicrosoftClarity(projectId: string) {
   const w = window as Window & { clarity?: ((...args: unknown[]) => void) & { q?: unknown[] } }
   w.clarity =
@@ -32,61 +60,6 @@ function loadMicrosoftClarity(projectId: string) {
   injectAsyncScript(`https://www.clarity.ms/tag/${encodeURIComponent(projectId)}`)
 }
 
-function loadGoogleAnalytics(gaId: string, pagePath: string) {
-  if (!/^G-[A-Z0-9]+$/.test(gaId)) return
-
-  window.dataLayer = window.dataLayer || []
-  window.gtag =
-    window.gtag ||
-    function gtagQueue(...args: unknown[]) {
-      window.dataLayer!.push(args)
-    }
-  window.gtag('js', new Date())
-  window.gtag('config', gaId, { page_path: pagePath, send_page_view: true })
-
-  injectAsyncScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`)
-}
-
-function setGoogleConsent(consent: 'granted' | 'denied') {
-  window.gtag?.('consent', 'update', {
-    analytics_storage: consent,
-    ad_storage: consent,
-    ad_user_data: consent,
-    ad_personalization: consent,
-  })
-}
-
-function onIdleOrIntent(callback: () => void) {
-  let called = false
-  let timeoutId: number | undefined
-
-  const run = () => {
-    if (called) return
-    called = true
-    if (timeoutId) window.clearTimeout(timeoutId)
-    window.removeEventListener('pointerdown', run)
-    window.removeEventListener('keydown', run)
-    window.removeEventListener('scroll', run)
-    window.removeEventListener('touchstart', run)
-    callback()
-  }
-
-  const w = window as Window & {
-    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
-  }
-
-  if (typeof w.requestIdleCallback === 'function') {
-    w.requestIdleCallback(run, { timeout: 4500 })
-  } else {
-    timeoutId = window.setTimeout(run, 4500)
-  }
-
-  window.addEventListener('pointerdown', run, { once: true, passive: true })
-  window.addEventListener('keydown', run, { once: true })
-  window.addEventListener('scroll', run, { once: true, passive: true })
-  window.addEventListener('touchstart', run, { once: true, passive: true })
-}
-
 export default defineNuxtPlugin({
   name: 'analytics',
   setup() {
@@ -94,79 +67,89 @@ export default defineNuxtPlugin({
     const gaId = String(config.public.googleAnalyticsId || '').trim()
     const adsId = String(config.public.googleAdsConversionId || '').trim()
     const clarityId = String(config.public.microsoftClarityId || '').trim()
+    const gaReady = isGaMeasurementId(gaId)
 
-    if (!gaId && !clarityId && !adsId) return
-
-    window.dataLayer = window.dataLayer || []
-    window.gtag = window.gtag || function gtagQueue(...args: unknown[]) {
-      window.dataLayer!.push(args)
-    }
-    window.gtag('consent', 'default', {
-      analytics_storage: 'denied',
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-      wait_for_update: 500,
-    })
+    if (!gaReady && !clarityId && !adsId) return
 
     const router = useRouter()
-    let gaLoaded = false
+    let consented = getMeasurementConsent() === 'granted'
+    let grantPushed = false
     let adsConfigured = false
     let clarityLoaded = false
+    let trackedPath = ''
 
-    const ensureAnalytics = (path: string, fullPath = path) => {
+    const installGoogleTag = (fullPath: string) => {
+      if (!gaReady || window.__stwGaBooted) return
+      ensureGtag()
+      window.gtag!('consent', 'default', consentState('denied'))
+      injectAsyncScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`)
+      window.gtag!('js', new Date())
+      window.gtag!('config', gaId, { send_page_view: false, ...pageViewFields(fullPath) })
+      window.__stwGaBooted = true
+    }
+
+    const applyGrant = () => {
+      if (!consented || grantPushed || !window.gtag) return
+      window.gtag('consent', 'update', consentState('granted'))
+      grantPushed = true
+    }
+
+    const loadAdsTag = () => {
+      if (!adsId || adsConfigured || !consented) return
+      ensureGtag()
+      if (!window.__stwGaBooted) {
+        window.gtag!('js', new Date())
+        injectAsyncScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(adsId)}`)
+      }
+      window.gtag!('config', adsId)
+      adsConfigured = true
+    }
+
+    const loadClarity = () => {
+      if (!clarityId || clarityLoaded || !consented) return
+      loadMicrosoftClarity(clarityId)
+      clarityLoaded = true
+    }
+
+    const track = (path: string, fullPath: string) => {
       if (!shouldTrackPath(path)) return
-      if (gaId && !gaLoaded) {
-        loadGoogleAnalytics(gaId, fullPath)
-        gaLoaded = true
+      installGoogleTag(fullPath)
+      if (gaReady && !window.__stwGaBooted) return
+      applyGrant()
+      if (fullPath !== trackedPath) {
+        window.gtag?.('event', 'page_view', pageViewFields(fullPath))
+        trackedPath = fullPath
       }
-      if (adsId && !adsConfigured) {
-        if (!gaId) {
-          window.gtag?.('js', new Date())
-          injectAsyncScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(adsId)}`)
-        }
-        window.gtag?.('config', adsId)
-        adsConfigured = true
-      }
-      if (clarityId && !clarityLoaded) {
-        loadMicrosoftClarity(clarityId)
-        clarityLoaded = true
+      if (consented) {
+        loadAdsTag()
+        loadClarity()
+        getCampaignAttribution()
       }
     }
 
-    const enableMeasurement = () => {
-      if (getMeasurementConsent() !== 'granted') return
-      setGoogleConsent('granted')
-      getCampaignAttribution()
-      const current = router.currentRoute.value
-      ensureAnalytics(current.path, current.fullPath)
-      if (clarityId && !clarityLoaded) {
-        loadMicrosoftClarity(clarityId)
-        clarityLoaded = true
-      }
+    const scheduleTrack = (path: string, fullPath: string) => {
+      nextTick(() => track(path, fullPath))
     }
 
-    if (getMeasurementConsent() === 'granted') {
-      enableMeasurement()
-      onIdleOrIntent(enableMeasurement)
-    }
+    scheduleTrack(router.currentRoute.value.path, router.currentRoute.value.fullPath)
 
     window.addEventListener('stw:measurement-consent', ((event: CustomEvent<'granted' | 'denied'>) => {
       if (event.detail === 'granted') {
-        enableMeasurement()
+        const wasDenied = !consented
+        consented = true
+        const current = router.currentRoute.value
+        if (wasDenied) trackedPath = ''
+        track(current.path, current.fullPath)
       } else {
-        setGoogleConsent('denied')
+        consented = false
+        grantPushed = false
+        window.gtag?.('consent', 'update', consentState('denied'))
         window.location.reload()
       }
     }) as EventListener)
 
     router.afterEach((to) => {
-      if (getMeasurementConsent() !== 'granted') return
-      const wasGaLoaded = gaLoaded
-      ensureAnalytics(to.path, to.fullPath)
-      if (gaId && wasGaLoaded && shouldTrackPath(to.path)) {
-        window.gtag?.('config', gaId, { page_path: to.fullPath })
-      }
+      scheduleTrack(to.path, to.fullPath)
     })
   },
 })

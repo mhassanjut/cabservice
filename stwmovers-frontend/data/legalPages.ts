@@ -130,7 +130,7 @@ export const legalPages: LegalPage[] = [
     eyebrow: 'Website cookies',
     intro:
       'Cookies and similar technologies help the STW Movers website function, improve the user experience, and understand how visitors find chauffeur and transfer pages.',
-    updated: '21 September 2026',
+    updated: '16 December 2026',
     sections: [
       {
         heading: 'Essential cookies',
@@ -140,7 +140,7 @@ export const legalPages: LegalPage[] = [
       {
         heading: 'Analytics and measurement',
         body:
-          'Optional analytics tools may help STW Movers understand which pages are useful, how visitors move through service pages, and where quote requests begin. These tools are enabled only after you accept optional measurement.',
+          'Optional analytics tools may help STW Movers understand which pages are useful, how visitors move through service pages, and where quote requests begin. The Google Analytics tag loads on public pages with analytics and advertising storage off until you accept optional measurement, so no analytics cookies are stored before that choice. Cookie-based statistics, Microsoft Clarity, and advertising tags stay off until you accept.',
       },
       {
         heading: 'Advertising measurement',
