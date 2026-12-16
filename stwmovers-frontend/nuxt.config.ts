@@ -189,18 +189,30 @@ export default defineNuxtConfig({
     },
   },
 
-  // Hybrid: prerender the public routes, keep the Node server preset for everything else.
+  // Hybrid SSR: prerender public HTML, then emit .output/server/index.mjs.
+  // Nitro skips that file when `static` is true. The VPS starts `node .output/server/index.mjs`.
+  // @nuxt/image and the payload renderer enqueue /_ipx and /_payload.json during prerender.
+  // Those fetches never settle, so the parent server build never runs.
+  // Ignore patterns are prefixes, functions, or regexes — globs are not expanded.
   // https://nuxt.com/docs/getting-started/prerendering
   nitro: {
     preset: 'node-server',
+    static: false,
     prerender: {
+      crawlLinks: false,
+      concurrency: 4,
+      ignore: [/^\/_ipx(\/|$)/, /(^|\/)_payload\.json$/],
       routes: [...prerenderRoutes],
     },
   },
 
   hooks: {
     'nitro:config'(nitroConfig) {
+      // The prerender worker must keep preset nitro-prerender. Forcing node-server
+      // onto it writes the prerender bundle over the production output.
+      if (nitroConfig.preset === 'nitro-prerender') return
       nitroConfig.preset = 'node-server'
+      nitroConfig.static = false
     },
   },
 
