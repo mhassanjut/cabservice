@@ -200,6 +200,9 @@ sudo systemctl enable --now stwmovers-backend stwmovers-frontend
 | `NUXT_PUBLIC_GOOGLE_MAPS_API_KEY` | Production Maps key |
 | `NUXT_PUBLIC_GOOGLE_CLIENT_ID` | Production OAuth client |
 | `NUXT_PUBLIC_STRIPE_PUBLIC_KEY` | `pk_live_...` |
+| `NUXT_PUBLIC_GOOGLE_ANALYTICS_ID` | GA4 measurement ID |
+| `NUXT_PUBLIC_GOOGLE_ADS_CONVERSION_ID` | Google Ads tag ID (`AW-...`) |
+| `NUXT_PUBLIC_GOOGLE_ADS_PURCHASE_CONVERSION_LABEL` | Purchase conversion label |
 
 CI is free on public repos; private repos have a monthly Actions minutes allowance.
 

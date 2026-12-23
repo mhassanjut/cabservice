@@ -30,11 +30,11 @@ export function trackGoogleAdsPurchase(input: {
   currency: string
 }) {
   if (!import.meta.client || getMeasurementConsent() !== 'granted') return
-  if (!/^AW-\d+$/.test(input.conversionId) || !input.conversionLabel || !input.transactionId) return
+  if (!/^AW-\d+$/.test(input.conversionId.trim()) || !input.conversionLabel.trim() || !input.transactionId) return
   if (!Number.isFinite(input.value) || input.value < 0) return
 
   window.gtag?.('event', 'conversion', {
-    send_to: `${input.conversionId}/${input.conversionLabel}`,
+    send_to: `${input.conversionId.trim()}/${input.conversionLabel.trim()}`,
     transaction_id: input.transactionId,
     value: input.value,
     currency: input.currency,

@@ -34,7 +34,7 @@ Create a dedicated Google Ads conversion action for a completed paid/confirmed b
 
 ## Release acceptance checks
 
-- A visitor who rejects optional measurement still loads the GA4 tag with storage denied (cookieless ping only). Google Ads and Clarity do not load, and no analytics or advertising cookies are stored.
+- A visitor who rejects optional measurement still loads the GA4 and Google Ads tags with storage denied (cookieless ping only). Clarity does not load, and no analytics or advertising cookies are stored.
 - A visitor who accepts optional measurement sees campaign attribution retained for the session and page events in GA4.
 - A confirmed booking emits one GA4 `purchase`; when Ads ID and label are configured, it emits one Ads `conversion` with EUR value and booking reference.
 - Pending, failed, and unconfirmed bookings emit no purchase conversion.

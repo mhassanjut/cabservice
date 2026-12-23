@@ -1,3 +1,4 @@
+import { googleTagLoaderId, isGoogleAdsId } from '~/utils/googleTag'
 import { isGaMeasurementId } from '~/utils/seo'
 import { getCampaignAttribution, getMeasurementConsent } from '~/utils/measurementConsent'
 
@@ -7,6 +8,7 @@ declare global {
     gtag?: (...args: unknown[]) => void
     clarity?: ((...args: unknown[]) => void) & { q?: unknown[] }
     __stwGaBooted?: boolean
+    __stwAdsBooted?: boolean
   }
 }
 
@@ -68,41 +70,39 @@ export default defineNuxtPlugin({
     const adsId = String(config.public.googleAdsConversionId || '').trim()
     const clarityId = String(config.public.microsoftClarityId || '').trim()
     const gaReady = isGaMeasurementId(gaId)
+    const adsReady = isGoogleAdsId(adsId)
+    const loaderId = googleTagLoaderId(gaId, adsId)
 
-    if (!gaReady && !clarityId && !adsId) return
+    if (!loaderId && !clarityId) return
 
     const router = useRouter()
     let consented = getMeasurementConsent() === 'granted'
     let grantPushed = false
-    let adsConfigured = false
     let clarityLoaded = false
     let trackedPath = ''
 
     const installGoogleTag = (fullPath: string) => {
-      if (!gaReady || window.__stwGaBooted) return
+      if (!loaderId) return
       ensureGtag()
-      window.gtag!('consent', 'default', consentState('denied'))
-      injectAsyncScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`)
-      window.gtag!('js', new Date())
-      window.gtag!('config', gaId, { send_page_view: false, ...pageViewFields(fullPath) })
-      window.__stwGaBooted = true
+      if (!window.__stwGaBooted) {
+        window.gtag!('consent', 'default', consentState('denied'))
+        injectAsyncScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(loaderId)}`)
+        window.gtag!('js', new Date())
+        if (gaReady) {
+          window.gtag!('config', gaId, { send_page_view: false, ...pageViewFields(fullPath) })
+        }
+        window.__stwGaBooted = true
+      }
+      if (adsReady && !window.__stwAdsBooted) {
+        window.gtag!('config', adsId)
+        window.__stwAdsBooted = true
+      }
     }
 
     const applyGrant = () => {
       if (!consented || grantPushed || !window.gtag) return
       window.gtag('consent', 'update', consentState('granted'))
       grantPushed = true
-    }
-
-    const loadAdsTag = () => {
-      if (!adsId || adsConfigured || !consented) return
-      ensureGtag()
-      if (!window.__stwGaBooted) {
-        window.gtag!('js', new Date())
-        injectAsyncScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(adsId)}`)
-      }
-      window.gtag!('config', adsId)
-      adsConfigured = true
     }
 
     const loadClarity = () => {
@@ -114,14 +114,13 @@ export default defineNuxtPlugin({
     const track = (path: string, fullPath: string) => {
       if (!shouldTrackPath(path)) return
       installGoogleTag(fullPath)
-      if (gaReady && !window.__stwGaBooted) return
+      if (loaderId && !window.__stwGaBooted) return
       applyGrant()
-      if (fullPath !== trackedPath) {
+      if (gaReady && fullPath !== trackedPath) {
         window.gtag?.('event', 'page_view', pageViewFields(fullPath))
         trackedPath = fullPath
       }
       if (consented) {
-        loadAdsTag()
         loadClarity()
         getCampaignAttribution()
       }

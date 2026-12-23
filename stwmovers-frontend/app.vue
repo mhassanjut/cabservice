@@ -1,13 +1,17 @@
 <script setup lang="ts">
-import { isGaMeasurementId, robotsForPath } from '~/utils/seo'
+import { buildGoogleTagBootScript, googleTagLoaderId } from '~/utils/googleTag'
+import { robotsForPath } from '~/utils/seo'
 
 const route = useRoute()
-const gaId = String(useRuntimeConfig().public.googleAnalyticsId || '').trim()
-const gaReady = isGaMeasurementId(gaId)
+const runtimeConfig = useRuntimeConfig()
+const gaId = String(runtimeConfig.public.googleAnalyticsId || '').trim()
+const adsId = String(runtimeConfig.public.googleAdsConversionId || '').trim()
+const loaderId = googleTagLoaderId(gaId, adsId)
 
 useHead(() => {
   const robots = robotsForPath(route.path)
-  const track = gaReady && !route.path.startsWith('/admin')
+  const track = Boolean(loaderId) && !route.path.startsWith('/admin')
+  const bootScript = track ? buildGoogleTagBootScript(gaId, adsId) : ''
 
   // Advanced Consent Mode: the tag has to be in the first HTML response.
   // Consent default is denied, and it is set before config. Storage stays off
@@ -21,13 +25,13 @@ useHead(() => {
             key: 'stw-ga-boot',
             tagPosition: 'head' as const,
             tagPriority: 'critical' as const,
-            innerHTML: `window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};if(!window.__stwGaBooted){window.__stwGaBooted=true;gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config',${JSON.stringify(gaId)},{send_page_view:false});}`,
+            innerHTML: bootScript,
           },
           {
             key: 'stw-ga-src',
             tagPosition: 'head' as const,
             tagPriority: 'low' as const,
-            src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`,
+            src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(loaderId)}`,
             defer: true,
           },
         ]
